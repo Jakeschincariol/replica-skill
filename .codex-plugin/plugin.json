@@ -1,0 +1,43 @@
+{
+  "name": "replica-skill",
+  "version": "1.0.0",
+  "description": "Eleven free skills that clone any app: reverse-engineer it, rebuild it, test it for bugs, then fix what its users hate. Free, MIT.",
+  "author": {
+    "name": "Jake Schincariol",
+    "url": "https://opusjake.ai"
+  },
+  "homepage": "https://github.com/Jakeschincariol/replica-skill",
+  "repository": "https://github.com/Jakeschincariol/replica-skill",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "app-clone",
+    "reverse-engineering",
+    "saas",
+    "indie-hacker",
+    "product",
+    "replica"
+  ],
+  "skills": [
+    "./replica-recon",
+    "./replica-architect",
+    "./replica-design",
+    "./replica-build",
+    "./replica-backend",
+    "./replica-test",
+    "./replica-diff",
+    "./replica-entrepreneur",
+    "./replica-brand",
+    "./replica-launch",
+    "./replica-deploy"
+  ],
+  "interface": {
+    "displayName": "The Replica skill",
+    "shortDescription": "Clone any app with eleven agent skills",
+    "longDescription": "Eleven free agent skills that clone any app. One reverse-engineers the app you want to clone. One rebuilds it. One tests it for bugs. And one is the Entrepreneur: it reads what the app's users hate and fixes it in yours. In between, the others plan the stack and the database, rebuild the design system, wire up auth and payments, score your clone against the original, give it a name and a brand of its own, write the landing page and the store listing, and put it live on your domain. It rebuilds what an app does, never what it owns. Free, MIT, no signup, no API key.",
+    "developerName": "Jake Schincariol",
+    "category": "productivity",
+    "websiteURL": "https://github.com/Jakeschincariol/replica-skill",
+    "logo": "https://github.com/Jakeschincariol.png"
+  }
+}

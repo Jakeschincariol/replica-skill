@@ -1,0 +1,39 @@
+{
+  "name": "replica-skill",
+  "owner": {
+    "name": "Jake Schincariol",
+    "url": "https://opusjake.ai"
+  },
+  "description": "Agent-agnostic marketplace for the Replica skill pack: eleven skills that reverse-engineer, rebuild, test and rebrand any app.",
+  "plugins": [
+    {
+      "name": "replica-skill",
+      "source": "./",
+      "description": "Eleven free skills that clone any app: reverse-engineer it, rebuild it, test it for bugs, then fix what its users hate. Free, MIT.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "agent-skills",
+        "app-clone",
+        "reverse-engineering",
+        "saas",
+        "indie-hacker",
+        "product",
+        "replica"
+      ],
+      "skills": [
+        "./replica-recon",
+        "./replica-architect",
+        "./replica-design",
+        "./replica-build",
+        "./replica-backend",
+        "./replica-test",
+        "./replica-diff",
+        "./replica-entrepreneur",
+        "./replica-brand",
+        "./replica-launch",
+        "./replica-deploy"
+      ]
+    }
+  ]
+}
