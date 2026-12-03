@@ -41,7 +41,7 @@ Codex:
 
 ```
 codex plugin marketplace add Jakeschincariol/replica-skill
-codex plugin install replica-skill@replica-skill
+codex plugin add replica-skill@replica-skill
 ```
 
 Claude Code namespaces plugin skills, so installed as a plugin they show up as
