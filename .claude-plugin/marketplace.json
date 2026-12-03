@@ -11,8 +11,37 @@
       "name": "replica-skill",
       "description": "Eleven Claude skills that clone any app: recon, architecture, design, build, backend, test, parity diff, a review-reading Entrepreneur skill, brand, launch and deploy.",
       "source": "./",
+      "version": "1.0.0",
       "category": "productivity",
-      "homepage": "https://github.com/Jakeschincariol/replica-skill"
+      "homepage": "https://github.com/Jakeschincariol/replica-skill",
+      "repository": "https://github.com/Jakeschincariol/replica-skill",
+      "license": "MIT",
+      "author": {
+        "name": "Jake Schincariol",
+        "url": "https://opusjake.ai"
+      },
+      "keywords": [
+        "claude-code",
+        "claude-skills",
+        "app-clone",
+        "reverse-engineering",
+        "saas",
+        "indie-hacker",
+        "product"
+      ],
+      "skills": [
+        "./replica-recon",
+        "./replica-architect",
+        "./replica-design",
+        "./replica-build",
+        "./replica-backend",
+        "./replica-test",
+        "./replica-diff",
+        "./replica-entrepreneur",
+        "./replica-brand",
+        "./replica-launch",
+        "./replica-deploy"
+      ]
     }
   ]
 }
