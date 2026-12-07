@@ -155,6 +155,26 @@ def render(listing, issues):
     return "\n".join(out)
 
 
+def validate_listing(listing):
+    if not isinstance(listing, dict):
+        raise ValueError("the listing must be a JSON object")
+    avoid = listing.get("avoid")
+    if avoid is not None and (
+        not isinstance(avoid, list) or not all(isinstance(name, str) for name in avoid)
+    ):
+        raise ValueError("avoid must be an array of strings")
+    for store, limits in LIMITS.items():
+        data = listing.get(store)
+        if data is None:
+            continue
+        if not isinstance(data, dict):
+            raise ValueError("%s must be a JSON object" % store)
+        for field in limits:
+            value = data.get(field)
+            if value is not None and not isinstance(value, str):
+                raise ValueError("%s.%s must be a string" % (store, field))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("listing", help="listing.json")
@@ -165,6 +185,7 @@ def main(argv=None):
     try:
         with open(args.listing, encoding="utf-8") as fh:
             listing = json.load(fh)
+        validate_listing(listing)
     except (OSError, ValueError) as exc:
         print("listing: %s" % exc, file=sys.stderr)
         return 2
