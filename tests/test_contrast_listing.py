@@ -3,7 +3,7 @@ import json
 import os
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 
 from _load import load, ROOT
 
@@ -100,6 +100,23 @@ class Listing(unittest.TestCase):
         path = os.path.join(ROOT, "replica-launch", "listing.example.json")
         with redirect_stdout(io.StringIO()):
             self.assertEqual(listing.main([path]), 0)
+
+    def test_cli_rejects_malformed_listing(self):
+        cases = [
+            ([], "listing must be a JSON object"),
+            ({"app_store": ["invalid"]}, "app_store must be a JSON object"),
+            ({"google_play": {"title": 123}}, "google_play.title must be a string"),
+            ({"avoid": [123]}, "avoid must be an array of strings"),
+        ]
+        for data, message in cases:
+            with self.subTest(data=data), tempfile.TemporaryDirectory() as d:
+                path = os.path.join(d, "listing.json")
+                with open(path, "w", encoding="utf-8") as fh:
+                    json.dump(data, fh)
+                stderr = io.StringIO()
+                with redirect_stderr(stderr):
+                    self.assertEqual(listing.main([path]), 2)
+                self.assertIn(message, stderr.getvalue())
 
     def test_cli_avoid_flag(self):
         with tempfile.TemporaryDirectory() as d:
