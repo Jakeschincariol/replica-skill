@@ -39,6 +39,7 @@ plain `/replica-recon`:
 
 ```bash
 git clone https://github.com/Jakeschincariol/replica-skill.git
+mkdir -p ~/.claude/skills
 cp -r replica-skill/replica-* ~/.claude/skills/
 ```
 
