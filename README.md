@@ -74,6 +74,13 @@ folder in your project.
 recon -> architect -> design -> build -> backend -> test -> diff -> entrepreneur -> brand -> launch -> deploy
 ```
 
+Want it hands-on but in one go? `/replica-all` is a small runner for exactly
+this order. It runs one phase at a time, loads each skill only when its phase
+starts, pauses between phases for your go-ahead, keeps its progress in
+`replica/ALL.md` so a new session can resume, and never ships, buys or
+publishes anything without an explicit yes. It is optional: the eleven skills
+work the same without it.
+
 An example: cloning a scheduling app, the kind where you share a link and
 people book a time with you.
 
@@ -199,6 +206,7 @@ replica-entrepreneur/  SKILL.md, reviews.py, themes.json
 replica-brand/         SKILL.md, sweep.py
 replica-launch/        SKILL.md, listing.py, listing.example.json
 replica-deploy/        SKILL.md, preflight.md
+replica-all/           SKILL.md (optional runner: the eleven, in order, with checkpoints)
 tests/                 the tests for every tool
 ```
 

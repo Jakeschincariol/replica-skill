@@ -8,6 +8,7 @@ from _load import ROOT
 SKILLS = ["replica-recon", "replica-architect", "replica-design", "replica-build",
           "replica-backend", "replica-test", "replica-diff", "replica-entrepreneur",
           "replica-brand", "replica-launch", "replica-deploy"]
+RUNNER = "replica-all"  # optional runner, not one of the eleven
 ABOUT = ("Eleven free Claude skills that clone any app: reverse-engineer it, rebuild it, "
          "test it for bugs, then fix what its users hate. Free, MIT.")
 
@@ -23,10 +24,20 @@ class Repo(unittest.TestCase):
     def test_eleven_skill_folders_at_the_root(self):
         found = sorted(d for d in os.listdir(ROOT)
                        if os.path.isfile(os.path.join(ROOT, d, "SKILL.md")))
-        self.assertEqual(found, sorted(SKILLS))
+        self.assertEqual(found, sorted(SKILLS + [RUNNER]))
+
+    def test_runner_names_the_eleven_in_order(self):
+        fm, text = frontmatter(os.path.join(ROOT, RUNNER, "SKILL.md"))
+        self.assertIn("name: %s\n" % RUNNER, fm + "\n")
+        self.assertGreater(len(fm), 200, "runner description is too thin")
+        last = -1
+        for s in SKILLS:
+            at = text.find("`%s`" % s)
+            self.assertGreater(at, last, "%s is missing or out of order" % s)
+            last = at
 
     def test_frontmatter_name_and_description(self):
-        for s in SKILLS:
+        for s in SKILLS + [RUNNER]:
             fm, text = frontmatter(os.path.join(ROOT, s, "SKILL.md"))
             self.assertIn("name: %s\n" % s, fm + "\n", s)
             self.assertRegex(fm, r"description: ", s)
