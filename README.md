@@ -18,6 +18,10 @@ fine print is at the bottom, and the skills enforce it.
 
 ## Install
 
+Primary entry: [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
+Any agent that reads the agents marketplace can install from there. Claude Code
+and Codex manifests are included for those agents.
+
 Paste this into Claude:
 
 ```
@@ -31,6 +35,13 @@ Or as a plugin, in Claude Code:
 ```
 /plugin marketplace add Jakeschincariol/replica-skill
 /plugin install replica-skill@replica-skill
+```
+
+Codex:
+
+```
+codex plugin marketplace add Jakeschincariol/replica-skill
+codex plugin add replica-skill@replica-skill
 ```
 
 Claude Code namespaces plugin skills, so installed as a plugin they show up as
